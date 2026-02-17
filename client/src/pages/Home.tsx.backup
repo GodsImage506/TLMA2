@@ -1,0 +1,1096 @@
+/*
+ * LifeMath Website - Home Page
+ * Design: Swiss Modernism with Dark Mode Luxury
+ * 6 Hero Features + Compact Tools Grid + Accurate Privacy Claims
+ */
+
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import {
+  LayoutDashboard,
+  Repeat,
+  CreditCard,
+  Landmark,
+  PieChart,
+  Newspaper,
+  Calculator,
+  Sigma,
+  HandCoins,
+  BadgePercent,
+  Ruler,
+  ArrowLeftRight,
+  CalendarDays,
+  Tags,
+  TrendingUp,
+  Sunset,
+  Banknote,
+  Fuel,
+  ScanLine,
+  Users,
+  Target,
+  LineChart,
+  Layers,
+  ScrollText,
+  ShoppingCart,
+  GraduationCap,
+  Award,
+  Bot,
+  Trophy,
+  Share2,
+  Check,
+  X,
+  Download,
+  ChevronDown,
+  Lock,
+  Zap,
+  Shield,
+  Facebook,
+  HardDrive,
+} from "lucide-react";
+import { useEffect, useState, useRef } from "react";
+import { motion, useInView } from "framer-motion";
+
+// Animated counter component
+function CountUp({ end, duration }: { end: number; duration: number }) {
+  const [count, setCount] = useState(0);
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-50px" });
+
+  useEffect(() => {
+    if (!isInView) return;
+    let startTime: number;
+    let animationFrame: number;
+
+    const animate = (currentTime: number) => {
+      if (!startTime) startTime = currentTime;
+      const progress = (currentTime - startTime) / (duration * 1000);
+
+      if (progress < 1) {
+        setCount(Math.floor(end * progress));
+        animationFrame = requestAnimationFrame(animate);
+      } else {
+        setCount(end);
+      }
+    };
+
+    animationFrame = requestAnimationFrame(animate);
+    return () => cancelAnimationFrame(animationFrame);
+  }, [isInView, end, duration]);
+
+  return <span ref={ref}>{count}</span>;
+}
+
+// ScrollReveal wrapper component
+function ScrollReveal({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-50px" });
+
+  return (
+    <motion.div
+      ref={ref}
+      initial={{ opacity: 0, y: 20 }}
+      animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+      transition={{ duration: 0.6, delay }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+// Interactive Your Number Calculator
+function YourNumberCalculator() {
+  const [income, setIncome] = useState(4200);
+  const [expenses, setExpenses] = useState(1800);
+  const [subscriptions, setSubscriptions] = useState(159);
+  const [debt, setDebt] = useState(200);
+
+  const yourNumber = income - expenses - subscriptions - debt;
+  const isPositive = yourNumber >= 0;
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, scale: 0.95 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ duration: 0.6, delay: 0.5 }}
+      className="w-full max-w-md mx-auto"
+    >
+      <Card className="bg-[#132F4C] border border-[#1E88E5]/30 p-8 backdrop-blur-sm">
+        <h3 className="text-2xl font-display font-bold text-[#B3E5FC] mb-1">Calculate Your Number</h3>
+        <p className="text-sm text-[#546E8A] mb-6">Try it — this is what the app does</p>
+
+        <div className="space-y-6">
+          {/* Income */}
+          <div>
+            <label className="text-sm text-[#B3E5FC] block mb-2">Monthly Income</label>
+            <input
+              type="range"
+              min="0"
+              max="10000"
+              value={income}
+              onChange={(e) => setIncome(parseFloat(e.target.value))}
+              className="w-full"
+            />
+            <p className="text-right text-[#1E88E5] font-mono font-bold">${income.toLocaleString()}</p>
+          </div>
+
+          {/* Expenses */}
+          <div>
+            <label className="text-sm text-[#B3E5FC] block mb-2">Monthly Expenses</label>
+            <input
+              type="range"
+              min="0"
+              max="10000"
+              value={expenses}
+              onChange={(e) => setExpenses(parseFloat(e.target.value))}
+              className="w-full"
+            />
+            <p className="text-right text-red-400 font-mono font-bold">${expenses.toLocaleString()}</p>
+          </div>
+
+          {/* Subscriptions */}
+          <div>
+            <label className="text-sm text-[#B3E5FC] block mb-2">Subscriptions</label>
+            <input
+              type="range"
+              min="0"
+              max="500"
+              value={subscriptions}
+              onChange={(e) => setSubscriptions(parseFloat(e.target.value))}
+              className="w-full"
+            />
+            <p className="text-right text-amber-400 font-mono font-bold">${subscriptions.toLocaleString()}</p>
+          </div>
+
+          {/* Debt Payments */}
+          <div>
+            <label className="text-sm text-[#B3E5FC] block mb-2">Debt Payments</label>
+            <input
+              type="range"
+              min="0"
+              max="1000"
+              value={debt}
+              onChange={(e) => setDebt(parseFloat(e.target.value))}
+              className="w-full"
+            />
+            <p className="text-right text-purple-400 font-mono font-bold">${debt.toLocaleString()}</p>
+          </div>
+
+          {/* Your Number Result */}
+          <motion.div
+            className={`p-6 rounded-lg border-2 text-center ${
+              isPositive
+                ? "bg-[#22C55E]/10 border-[#22C55E]"
+                : "bg-red-500/10 border-red-500"
+            }`}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.3 }}
+          >
+            <p className="text-xs uppercase tracking-wider text-[#546E8A] mb-2">Your Number</p>
+            <p className={`text-4xl font-mono font-bold mb-2 ${isPositive ? "text-[#22C55E]" : "text-red-400"}`}>
+              {isPositive ? "+" : ""}{yourNumber.toLocaleString()}
+            </p>
+            <p className="text-xs text-[#B3E5FC]">
+              {isPositive
+                ? "You're ahead. This is what you can save or invest."
+                : "You're spending more than you earn."}
+            </p>
+          </motion.div>
+
+          <p className="text-xs text-[#546E8A] text-center">
+            This is exactly what the app calculates. No bank login. No signup. Just your numbers.
+          </p>
+        </div>
+      </Card>
+    </motion.div>
+  );
+}
+
+// Newsletter signup handler
+function NewsletterSignup() {
+  const [email, setEmail] = useState("");
+  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email) return;
+
+    setIsLoading(true);
+    // Simulate API call
+    setTimeout(() => {
+      setIsSubmitted(true);
+      setEmail("");
+      setIsLoading(false);
+      // Reset success message after 3 seconds
+      setTimeout(() => setIsSubmitted(false), 3000);
+    }, 500);
+  };
+
+  return (
+    <form onSubmit={handleSubmit} className="w-full">
+      <div className="flex flex-col sm:flex-row gap-2">
+        <input
+          type="email"
+          placeholder="Enter your email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          className="flex-1 px-4 py-3 bg-[#132F4C] border border-white/10 rounded-lg text-[#B3E5FC] placeholder-[#546E8A] focus:outline-none focus:border-[#1E88E5]/50 transition-colors"
+          required
+        />
+        <motion.button
+          type="submit"
+          disabled={isLoading || isSubmitted}
+          whileHover={{ scale: 1.02 }}
+          whileTap={{ scale: 0.98 }}
+          className="px-6 py-3 bg-[#1E88E5] hover:bg-[#1976D2] disabled:bg-[#22C55E] text-white font-semibold rounded-lg transition-colors whitespace-nowrap"
+        >
+          {isSubmitted ? "✓ Subscribed" : isLoading ? "..." : "Subscribe"}
+        </motion.button>
+      </div>
+    </form>
+  );
+}
+
+export default function Home() {
+  return (
+    <div className="min-h-screen bg-[#0A1929] text-white overflow-hidden">
+      {/* Navigation */}
+      <nav className="sticky top-0 z-50 border-b border-white/10 backdrop-blur-md bg-[#0A1929]/80">
+        <div className="container mx-auto px-6 py-4 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <img src="/logo_mono.png" alt="LifeMath" className="w-8 h-8" />
+            <span className="font-display font-bold text-lg">The Life<strong>Math</strong> App</span>
+          </div>
+          <motion.a
+            href="#download"
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            className="px-6 py-2 bg-[#1E88E5] hover:bg-[#1976D2] rounded-lg font-semibold transition-colors"
+          >
+            Download Free
+          </motion.a>
+        </div>
+      </nav>
+
+      {/* SECTION 2: Hero */}
+      <section className="py-20 border-t border-white/10">
+        <div className="container mx-auto px-6">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            {/* Left: Text & CTA */}
+            <ScrollReveal>
+              <div>
+                <div className="inline-block px-3 py-1 bg-[#22C55E]/10 border border-[#22C55E]/30 rounded-full mb-6">
+                  <p className="text-xs font-mono uppercase tracking-widest text-[#22C55E]">
+                    ✓ Available on iOS & Android
+                  </p>
+                </div>
+                <h1 className="text-5xl md:text-6xl font-display font-extrabold mb-6 tracking-tight leading-tight">
+                  Most people have no idea what they <span className="bg-gradient-to-r from-[#1E88E5] to-[#06B6D4] bg-clip-text text-transparent">actually keep</span> each month.
+                </h1>
+                <p className="text-xl text-[#B3E5FC] mb-8 leading-relaxed">
+                  The LifeMath App gives you one number. Income minus expenses minus subscriptions minus debt. What's left is yours. You'll know it in 60 seconds. No bank login required.
+                </p>
+                <div className="flex flex-col sm:flex-row gap-4 mb-12">
+                  <motion.a
+                    href="#download"
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    className="px-8 py-4 bg-[#1E88E5] hover:bg-[#1976D2] rounded-lg font-semibold text-center transition-colors"
+                  >
+                    ↓ Download Free
+                  </motion.a>
+                  <motion.a
+                    href="#comparison"
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    className="px-8 py-4 border border-[#1E88E5]/50 hover:border-[#1E88E5] rounded-lg font-semibold text-center transition-colors"
+                  >
+                    See How It Compares
+                  </motion.a>
+                </div>
+
+                {/* Trust Indicators */}
+                <div className="space-y-3">
+                  <div className="flex items-center gap-3">
+                    <Check className="w-5 h-5 text-[#22C55E]" />
+                    <span className="text-[#B3E5FC]">25+ financial tools</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <Check className="w-5 h-5 text-[#22C55E]" />
+                    <span className="text-[#B3E5FC]">No bank login</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <Check className="w-5 h-5 text-[#22C55E]" />
+                    <span className="text-[#B3E5FC]">Your finances stay on your phone</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <Check className="w-5 h-5 text-[#22C55E]" />
+                    <span className="text-[#B3E5FC]">Free forever</span>
+                  </div>
+                </div>
+              </div>
+            </ScrollReveal>
+
+            {/* Right: Interactive Calculator */}
+            <ScrollReveal delay={0.2}>
+              <YourNumberCalculator />
+            </ScrollReveal>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 3: Problem */}
+      <section className="py-20 border-t border-white/10">
+        <div className="container mx-auto px-6">
+          <div className="max-w-4xl">
+            <ScrollReveal>
+              <h2 className="text-4xl md:text-5xl font-display font-extrabold mb-12 tracking-tight">
+                You downloaded 6 finance apps last year. Deleted 5 of them. The other one wants your bank login.
+              </h2>
+            </ScrollReveal>
+
+            <div className="space-y-4">
+              {[
+                {
+                  title: "Mint is dead",
+                  detail: "Shut down in 2024. No longer an option.",
+                  icon: "❌",
+                },
+                {
+                  title: "YNAB costs $14.99/month",
+                  detail: "Requires bank linking. $180/year just to budget.",
+                  icon: "💸",
+                },
+                {
+                  title: "Spreadsheets are abandoned",
+                  detail: "You update it for 2 weeks, then forget it exists.",
+                  icon: "📋",
+                },
+                {
+                  title: "Bank apps don't calculate",
+                  detail: "They show you what you spent. Not what you keep.",
+                  icon: "🏦",
+                },
+                {
+                  title: "Financial calculators are scattered",
+                  detail: "One app for debt, another for retirement, another for tips.",
+                  icon: "📱",
+                },
+                {
+                  title: "No app shows Your Number",
+                  detail: "What you actually keep after everything. That's the metric that matters.",
+                  icon: "🎯",
+                },
+              ].map((item, idx) => (
+                <ScrollReveal key={idx} delay={idx * 0.05}>
+                  <motion.div
+                    whileHover={{ x: 8 }}
+                    className="p-6 bg-[#132F4C] border border-white/10 rounded-lg hover:border-[#1E88E5]/30 transition-all cursor-pointer"
+                  >
+                    <div className="flex items-start gap-4">
+                      <span className="text-2xl">{item.icon}</span>
+                      <div>
+                        <h3 className="font-display font-bold text-lg mb-1">{item.title}</h3>
+                        <p className="text-[#B3E5FC]">{item.detail}</p>
+                      </div>
+                    </div>
+                  </motion.div>
+                </ScrollReveal>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 4: Solution */}
+      <section className="py-24 bg-[#0F2744]">
+        <div className="container mx-auto px-6">
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
+            {/* Left: Text */}
+            <ScrollReveal>
+              <div>
+                <h2 className="text-4xl md:text-5xl font-display font-extrabold mb-6 tracking-tight">
+                  One app. <span className="bg-gradient-to-r from-[#1E88E5] to-[#06B6D4] bg-clip-text text-transparent">One number.</span> That's all you needed this whole time.
+                </h2>
+                <p className="text-lg text-[#B3E5FC] mb-8 leading-relaxed">
+                  Every calculator, every tool, every tracker feeds back into that one number. Calculate a tip? It updates. Pay off a debt? Watch it climb. Track a subscription? See the drain in real time.
+                </p>
+
+                {/* Before/After */}
+                <div className="grid grid-cols-2 gap-6 mb-8">
+                  <div className="p-6 bg-red-500/10 border border-red-500/30 rounded-lg">
+                    <p className="text-xs uppercase tracking-wider text-red-400 font-mono mb-2">Without LifeMath</p>
+                    <p className="text-lg font-display font-bold text-red-400">Confused</p>
+                    <p className="text-sm text-[#B3E5FC] mt-2">No idea what you keep</p>
+                  </div>
+                  <div className="p-6 bg-[#22C55E]/10 border border-[#22C55E]/30 rounded-lg">
+                    <p className="text-xs uppercase tracking-wider text-[#22C55E] font-mono mb-2">With LifeMath</p>
+                    <p className="text-lg font-display font-bold text-[#22C55E]">Clarity</p>
+                    <p className="text-sm text-[#B3E5FC] mt-2">One number, total control</p>
+                  </div>
+                </div>
+              </div>
+            </ScrollReveal>
+
+            {/* Right: Demo Card */}
+            <ScrollReveal delay={0.2}>
+              <Card className="bg-[#132F4C] border border-[#1E88E5]/30 p-8">
+                <div className="space-y-6">
+                  <div>
+                    <p className="text-xs uppercase tracking-wider text-[#546E8A] font-mono mb-2">Monthly Income</p>
+                    <p className="text-3xl font-mono font-bold text-[#1E88E5]">$4,200</p>
+                  </div>
+                  <div className="border-t border-white/10 pt-6">
+                    <p className="text-xs uppercase tracking-wider text-[#546E8A] font-mono mb-2">Minus: Expenses</p>
+                    <p className="text-2xl font-mono font-bold text-red-400">-$1,800</p>
+                  </div>
+                  <div className="border-t border-white/10 pt-6">
+                    <p className="text-xs uppercase tracking-wider text-[#546E8A] font-mono mb-2">Minus: Subscriptions</p>
+                    <p className="text-2xl font-mono font-bold text-amber-400">-$159</p>
+                  </div>
+                  <div className="border-t border-white/10 pt-6">
+                    <p className="text-xs uppercase tracking-wider text-[#546E8A] font-mono mb-2">Minus: Debt Payments</p>
+                    <p className="text-2xl font-mono font-bold text-purple-400">-$200</p>
+                  </div>
+                  <div className="border-t border-white/10 pt-6 bg-[#22C55E]/10 p-6 rounded-lg">
+                    <p className="text-xs uppercase tracking-wider text-[#22C55E] font-mono mb-2">Your Number</p>
+                    <p className="text-4xl font-mono font-bold text-[#22C55E]">+$1,041</p>
+                    <p className="text-sm text-[#B3E5FC] mt-2">You're ahead. This is what you can save or invest.</p>
+                  </div>
+                  <p className="text-xs text-[#546E8A] mt-6 italic">Same calculation as the hero section above — every tool feeds into your number.</p>
+                </div>
+              </Card>
+            </ScrollReveal>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 5: Hero Features (6 Deep Ones) */}
+      <section className="py-24 bg-[#0A1929]">
+        <div className="container mx-auto px-6">
+          <ScrollReveal>
+            <h2 className="text-4xl md:text-5xl font-display font-extrabold text-center mb-4 tracking-tight">
+              Built for the decisions you actually make
+            </h2>
+          </ScrollReveal>
+          <ScrollReveal delay={0.1}>
+            <p className="text-xl text-[#B3E5FC] text-center max-w-3xl mx-auto mb-16">
+              Six core features that solve real problems.
+            </p>
+          </ScrollReveal>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 auto-rows-fr">
+            {[
+              {
+                title: "Your entire financial life. One screen.",
+                description: "See income, debt progress, budget status, savings goals, loan balances, and subscription drain — all updating in real time.",
+                icon: LayoutDashboard,
+                color: "#1E88E5",
+              },
+              {
+                title: "Find the subscriptions you forgot.",
+                description: "The average person wastes $150+/month on forgotten subscriptions. LifeMath shows every recurring charge in one list.",
+                icon: Repeat,
+                color: "#EC4899",
+              },
+              {
+                title: "See the exact date you'll be debt-free.",
+                description: "Enter your debts. Choose snowball or avalanche. See how paying $50 extra per month changes everything.",
+                icon: CreditCard,
+                color: "#22C55E",
+              },
+              {
+                title: "See what your mortgage actually costs.",
+                description: "A $300K mortgage at 7% for 30 years costs $418K in interest. You should know that before signing.",
+                icon: Landmark,
+                color: "#F59E0B",
+              },
+              {
+                title: "Are you on track this month? One glance.",
+                description: "Set your monthly budget. See spending by category. Know if you're ahead or behind without checking your bank.",
+                icon: PieChart,
+                color: "#8B5CF6",
+              },
+              {
+                title: "Your weekly financial check-in. Automatic.",
+                description: "Every Monday at 8am, get a summary of what changed. New expenses, goal progress, upcoming bills. No effort required.",
+                icon: Newspaper,
+                color: "#06B6D4",
+              },
+            ].map((feature, idx) => {
+              const IconComponent = feature.icon;
+              return (
+                <ScrollReveal key={feature.title} delay={idx * 0.05}>
+                  <motion.div whileHover={{ y: -4 }} transition={{ duration: 0.3 }}>
+                    <Card className="feature-card bg-[#132F4C] border border-white/10 p-8 group h-full transition-all hover:border-[#1E88E5]/30">
+                      <div
+                        className="w-16 h-16 rounded-xl flex items-center justify-center mb-6"
+                        style={{ backgroundColor: `${feature.color}20` }}
+                      >
+                        <IconComponent
+                          className="h-8 w-8"
+                          style={{ color: feature.color }}
+                        />
+                      </div>
+                      <h3 className="text-xl font-display font-bold mb-3">
+                        {feature.title}
+                      </h3>
+                      <p className="text-[#B3E5FC] leading-relaxed">
+                        {feature.description}
+                      </p>
+                    </Card>
+                  </motion.div>
+                </ScrollReveal>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 6: All Tools Grid (Compact) */}
+      <section className="py-24 bg-[#0F2744]">
+        <div className="container mx-auto px-6">
+          <ScrollReveal>
+            <h2 className="text-4xl md:text-5xl font-display font-extrabold text-center mb-4 tracking-tight">
+              And <CountUp end={19} duration={2} /> more tools, all free.
+            </h2>
+          </ScrollReveal>
+
+          <ScrollReveal delay={0.1}>
+            <div className="max-w-5xl mx-auto">
+              {/* Everyday Math */}
+              <div className="mb-12">
+                <p className="text-xs font-mono uppercase tracking-wider text-[#546E8A] mb-6">Everyday Math</p>
+                <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                  {[
+                    { name: "Basic Calculator", icon: Calculator },
+                    { name: "Scientific Calculator", icon: Sigma },
+                    { name: "Tip Calculator", icon: HandCoins },
+                    { name: "Discount Calculator", icon: BadgePercent },
+                    { name: "Unit Converter", icon: Ruler },
+                    { name: "Currency Converter", icon: ArrowLeftRight },
+                    { name: "Date Calculator", icon: CalendarDays },
+                    { name: "Unit Price Comparison", icon: Tags },
+                  ].map((tool, idx) => {
+                    const IconComponent = tool.icon;
+                    return (
+                      <ScrollReveal key={tool.name} delay={idx * 0.02}>
+                        <motion.div
+                          whileHover={{ y: -2 }}
+                          className="p-4 bg-[#132F4C] rounded-lg border border-white/10 hover:border-[#1E88E5]/30 transition-all text-center"
+                        >
+                          <IconComponent className="w-6 h-6 text-[#1E88E5] mx-auto mb-2" />
+                          <p className="text-xs text-[#B3E5FC] font-medium">{tool.name}</p>
+                        </motion.div>
+                      </ScrollReveal>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Financial Planning */}
+              <div className="mb-12">
+                <p className="text-xs font-mono uppercase tracking-wider text-[#546E8A] mb-6">Financial Planning</p>
+                <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                  {[
+                    { name: "Compound Interest", icon: TrendingUp },
+                    { name: "Retirement / FIRE", icon: Sunset },
+                    { name: "Salary Calculator", icon: Banknote },
+                    { name: "Fuel Cost Calculator", icon: Fuel },
+                  ].map((tool, idx) => {
+                    const IconComponent = tool.icon;
+                    return (
+                      <ScrollReveal key={tool.name} delay={idx * 0.02}>
+                        <motion.div
+                          whileHover={{ y: -2 }}
+                          className="p-4 bg-[#132F4C] rounded-lg border border-white/10 hover:border-[#1E88E5]/30 transition-all text-center"
+                        >
+                          <IconComponent className="w-6 h-6 text-[#22C55E] mx-auto mb-2" />
+                          <p className="text-xs text-[#B3E5FC] font-medium">{tool.name}</p>
+                        </motion.div>
+                      </ScrollReveal>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Trackers */}
+              <div className="mb-12">
+                <p className="text-xs font-mono uppercase tracking-wider text-[#546E8A] mb-6">Trackers</p>
+                <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                  {[
+                    { name: "Receipt Vault", icon: ScanLine },
+                    { name: "IOU Tracker", icon: Users },
+                    { name: "Savings Goals", icon: Target },
+                    { name: "Net Worth Tracker", icon: LineChart },
+                    { name: "Multi-Debt Tracker", icon: Layers },
+                    { name: "My Loans", icon: ScrollText },
+                    { name: "Grocery Scanner", icon: ShoppingCart },
+                  ].map((tool, idx) => {
+                    const IconComponent = tool.icon;
+                    return (
+                      <ScrollReveal key={tool.name} delay={idx * 0.02}>
+                        <motion.div
+                          whileHover={{ y: -2 }}
+                          className="p-4 bg-[#132F4C] rounded-lg border border-white/10 hover:border-[#1E88E5]/30 transition-all text-center"
+                        >
+                          <IconComponent className="w-6 h-6 text-[#F59E0B] mx-auto mb-2" />
+                          <p className="text-xs text-[#B3E5FC] font-medium">{tool.name}</p>
+                        </motion.div>
+                      </ScrollReveal>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Extras */}
+              <div>
+                <p className="text-xs font-mono uppercase tracking-wider text-[#546E8A] mb-6">Extras</p>
+                <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                  {[
+                    { name: "GPA Calculator", icon: GraduationCap },
+                    { name: "Grade Calculator", icon: Award },
+                    { name: "AI Assistant", icon: Bot },
+                    { name: "Achievements", icon: Trophy },
+                    { name: "Share Cards", icon: Share2 },
+                  ].map((tool, idx) => {
+                    const IconComponent = tool.icon;
+                    return (
+                      <ScrollReveal key={tool.name} delay={idx * 0.02}>
+                        <motion.div
+                          whileHover={{ y: -2 }}
+                          className="p-4 bg-[#132F4C] rounded-lg border border-white/10 hover:border-[#1E88E5]/30 transition-all text-center"
+                        >
+                          <IconComponent className="w-6 h-6 text-[#8B5CF6] mx-auto mb-2" />
+                          <p className="text-xs text-[#B3E5FC] font-medium">{tool.name}</p>
+                        </motion.div>
+                      </ScrollReveal>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* SECTION 8: Comparison Table */}
+      <section id="comparison" className="py-24">
+        <div className="container mx-auto px-6">
+          <div className="text-center mb-16">
+            <ScrollReveal>
+              <h2 className="text-4xl md:text-5xl font-display font-extrabold mb-4 tracking-tight">
+                How LifeMath compares
+              </h2>
+              <p className="text-lg text-[#B3E5FC] max-w-2xl mx-auto">
+                We built LifeMath to be different. Here's how.
+              </p>
+            </ScrollReveal>
+          </div>
+
+          <ScrollReveal delay={0.1}>
+            <div className="overflow-x-auto">
+              <table className="w-full">
+                <thead>
+                  <tr className="border-b border-white/10">
+                    <th className="px-6 py-4 text-left text-[#B3E5FC] font-semibold">Feature</th>
+                    <th className="px-6 py-4 text-center text-[#1E88E5] font-bold">LifeMath</th>
+                    <th className="px-6 py-4 text-center text-[#546E8A]">Mint</th>
+                    <th className="px-6 py-4 text-center text-[#546E8A]">YNAB</th>
+                    <th className="px-6 py-4 text-center text-[#546E8A]">PocketGuard</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {[
+                    { feature: "Pricing", lifemath: "Free / $4.99/mo / $39.99/yr", mint: "Shut down", ynab: "$14.99/mo", pocketguard: "Free / $99/yr" },
+                    { feature: "Bank login required", lifemath: "✓ No", mint: "✗ Yes", ynab: "✗ Yes", pocketguard: "✗ Yes" },
+                    { feature: "Works offline", lifemath: "✓ Yes", mint: "✗ No", ynab: "✗ No", pocketguard: "✗ No" },
+                    { feature: "25+ tools", lifemath: "✓ Yes", mint: "✗ No", ynab: "✗ No", pocketguard: "✗ No" },
+                    { feature: "Debt calculator", lifemath: "✓ Yes", mint: "✗ No", ynab: "✗ No", pocketguard: "✓ Yes" },
+                    { feature: "Subscription tracker", lifemath: "✓ Yes", mint: "✗ No", ynab: "✗ No", pocketguard: "✓ Yes" },
+                    { feature: "Retirement planner", lifemath: "✓ Yes", mint: "✗ No", ynab: "✗ No", pocketguard: "✗ No" },
+                    { feature: "Generous free tier", lifemath: "✓ Yes", mint: "✗ No", ynab: "✗ No", pocketguard: "~ Limited" },
+                  ].map((row, idx) => (
+                    <motion.tr
+                      key={idx}
+                      initial={{ opacity: 0, x: -20 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      transition={{ duration: 0.5, delay: idx * 0.05 }}
+                      viewport={{ once: true, margin: "-50px" }}
+                      className="border-b border-white/10 hover:bg-[#132F4C]/50 transition-colors"
+                    >
+                      <td className="px-6 py-4 text-[#B3E5FC] font-semibold">{row.feature}</td>
+                      <td className="px-6 py-4 text-center font-mono text-[#1E88E5] font-bold">{row.lifemath}</td>
+                      <td className="px-6 py-4 text-center text-[#546E8A]">{row.mint}</td>
+                      <td className="px-6 py-4 text-center text-[#546E8A]">{row.ynab}</td>
+                      <td className="px-6 py-4 text-center text-[#546E8A]">{row.pocketguard}</td>
+                    </motion.tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="text-xs text-[#546E8A] text-center mt-8">
+              Comparison based on publicly available App Store listings and official websites as of February 2026. If you believe any information is inaccurate, contact us at support@lifemath.app.
+            </p>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* SECTION 9: Pricing */}
+      <section className="py-24 bg-[#0F2744]">
+        <div className="container mx-auto px-6">
+          <ScrollReveal>
+            <h2 className="text-4xl md:text-5xl font-display font-extrabold text-center mb-4 tracking-tight">
+              The free version does more than most paid finance apps.
+            </h2>
+          </ScrollReveal>
+
+          <ScrollReveal delay={0.1}>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto mb-12">
+              {[
+                {
+                  name: "Free",
+                  price: "$0 forever",
+                  features: ["All 25 tools", "20 receipts", "50 history entries", "3 saved loans", "3 tracked debts", "4 free themes"],
+                  highlight: false,
+                },
+                {
+                  name: "Pro Annual",
+                  price: "$39.99/year",
+                  features: ["Unlimited everything", "All 11 themes", "Export data", "Priority support", "Ad-free", "Early access to new tools"],
+                  highlight: true,
+                  badge: "MOST POPULAR",
+                },
+                {
+                  name: "Pro Lifetime",
+                  price: "$79.99 once",
+                  features: ["Everything forever", "All 11 themes", "Export data", "Priority support", "Ad-free", "Lifetime updates"],
+                  highlight: false,
+                  badge: "BEST VALUE",
+                },
+              ].map((plan, idx) => (
+                <ScrollReveal key={plan.name} delay={idx * 0.1}>
+                  <motion.div
+                    whileHover={{ y: -4 }}
+                    className={`p-8 rounded-lg border-2 transition-all ${
+                      plan.highlight
+                        ? "bg-[#1E88E5]/10 border-[#1E88E5]"
+                        : "bg-[#132F4C] border-white/10"
+                    }`}
+                  >
+                    {plan.badge && (
+                      <div className="mb-4 inline-block px-3 py-1 bg-[#1E88E5]/20 border border-[#1E88E5] rounded-full">
+                        <p className="text-xs font-mono font-bold text-[#1E88E5]">{plan.badge}</p>
+                      </div>
+                    )}
+                    <h3 className="text-2xl font-display font-bold mb-2">{plan.name}</h3>
+                    <p className="text-3xl font-mono font-bold text-[#1E88E5] mb-6">{plan.price}</p>
+                    <ul className="space-y-2">
+                      {plan.features.map((feature, i) => (
+                        <li key={i} className="flex items-center gap-2 text-[#B3E5FC]">
+                          <Check className="w-4 h-4 text-[#22C55E]" />
+                          {feature}
+                        </li>
+                      ))}
+                    </ul>
+                  </motion.div>
+                </ScrollReveal>
+              ))}
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* SECTION 11: Privacy & Trust */}
+      <section className="py-24 bg-[#0A1929]">
+        <div className="container mx-auto px-6">
+          <div className="max-w-3xl mx-auto text-center">
+            <ScrollReveal>
+              <h2 className="text-4xl md:text-5xl font-display font-extrabold mb-8 tracking-tight">
+                Your financial data stays on your phone.
+              </h2>
+            </ScrollReveal>
+            <ScrollReveal delay={0.1}>
+              <div className="space-y-6 text-lg text-[#B3E5FC] leading-relaxed mb-12">
+                <p>
+                  LifeMath doesn't connect to your bank. Doesn't require an account. Doesn't need your email. Your income, expenses, debts, receipts, and budgets are stored locally on your device.
+                </p>
+                <p>
+                  We use anonymous analytics to understand which tools people use most (so we can improve them) and standard purchase processing for Pro subscriptions. We never see your financial numbers. We never sell any data.
+                </p>
+                <p className="text-[#546E8A] italic">
+                  That's not a marketing claim. It's how the app is built.
+                </p>
+                <p className="text-base font-semibold text-[#1E88E5]">
+                  We make money when you upgrade to Pro. That's it. No ads, no data sales, no hidden fees.
+                </p>
+              </div>
+            </ScrollReveal>
+            {/* Trust Badges */}
+            <div className="grid grid-cols-2 md:grid-cols-5 gap-6">
+              {[
+                { icon: Lock, text: "No bank login required" },
+                { icon: HardDrive, text: "Financial data stored on device" },
+                { icon: Users, text: "No account required" },
+                { icon: Zap, text: "Works offline" },
+                { icon: Shield, text: "No ads. Ever." },
+              ].map((badge, idx) => {
+                const IconComponent = badge.icon;
+                return (
+                  <ScrollReveal key={idx} delay={idx * 0.05}>
+                    <div className="flex flex-col items-center gap-3">
+                      <div className="w-12 h-12 rounded-full bg-[#22C55E]/20 flex items-center justify-center">
+                        <IconComponent className="h-6 w-6 text-[#22C55E]" />
+                      </div>
+                      <p className="text-sm text-[#B3E5FC]">{badge.text}</p>
+                    </div>
+                  </ScrollReveal>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 12: Social Proof (Capability Statements) */}
+      <section className="py-24 bg-[#0F2744]">
+        <div className="container mx-auto px-6">
+          <ScrollReveal>
+            <h2 className="text-4xl md:text-5xl font-display font-extrabold text-center mb-16 tracking-tight">
+              Why people switch to LifeMath
+            </h2>
+          </ScrollReveal>
+          <div className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+            {[
+              {
+                title: "I was paying $180/year for less.",
+                description: "YNAB users discover LifeMath's free tier does more than what they were paying for.",
+              },
+              {
+                title: "I don't trust apps with my bank login.",
+                description: "LifeMath works without connecting to any financial institution. Your data stays on your phone.",
+              },
+              {
+                title: "I finally know my actual number.",
+                description: "Most people have never calculated what they truly keep each month. LifeMath shows it in 60 seconds.",
+              },
+            ].map((item, idx) => (
+              <ScrollReveal key={idx} delay={idx * 0.1}>
+                <motion.div whileHover={{ scale: 1.02, y: -5 }} transition={{ duration: 0.3 }}>
+                  <Card className="bg-[#132F4C] border border-white/10 p-6 h-full">
+                    <h3 className="text-lg font-display font-bold mb-3 text-[#B3E5FC]">
+                      "{item.title}"
+                    </h3>
+                    <p className="text-[#B3E5FC] leading-relaxed">
+                      {item.description}
+                    </p>
+                  </Card>
+                </motion.div>
+              </ScrollReveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 13: FAQ */}
+      <section className="py-24 bg-[#0A1929]">
+        <div className="container mx-auto px-6">
+          <ScrollReveal>
+            <h2 className="text-4xl md:text-5xl font-display font-extrabold text-center mb-16 tracking-tight">
+              Questions?
+            </h2>
+          </ScrollReveal>
+
+          <div className="max-w-3xl mx-auto">
+            <ScrollReveal delay={0.1}>
+              <Accordion type="single" collapsible className="space-y-4">
+                {[
+                  {
+                    question: "Is it really free?",
+                    answer:
+                      "Yes. 25 tools are completely free with no time limit and no account required. LifeMath Pro ($4.99/month or $39.99/year) unlocks additional features like unlimited storage, all themes, and data export. The free version does more than most paid finance apps.",
+                  },
+                  {
+                    question: "Do I need to connect my bank account?",
+                    answer:
+                      "No. LifeMath does not connect to your bank. You enter your numbers manually. This means your financial data stays on your phone and nowhere else. No bank login. No data uploaded. No account required.",
+                  },
+                  {
+                    question: "What's the catch?",
+                    answer:
+                      "There isn't one. The free version is genuinely free with no time limit. We make money when power users upgrade to Pro for unlimited storage and premium themes. We don't sell data or show ads.",
+                  },
+                  {
+                    question: "What makes this better than a spreadsheet?",
+                    answer:
+                      "Spreadsheets don't calculate your mortgage. Don't track your subscriptions. Don't send you a weekly digest. Don't split a dinner bill. LifeMath does all of that, and everything connects to one number.",
+                  },
+                  {
+                    question: "Can I export my data?",
+                    answer:
+                      "Yes. Pro users can export their financial data anytime in standard formats.",
+                  },
+                  {
+                    question: "Is this financial advice?",
+                    answer:
+                      "No. LifeMath is not a financial advisor. The calculations and projections provided are for informational purposes only. Consult a qualified financial professional before making financial decisions.",
+                  },
+                ].map((item, idx) => (
+                  <ScrollReveal key={idx} delay={idx * 0.05}>
+                    <AccordionItem value={`item-${idx}`} className="border border-white/10 rounded-lg px-6 data-[state=open]:bg-[#132F4C]">
+                      <AccordionTrigger className="hover:no-underline py-4">
+                        <span className="font-display font-bold text-lg text-left">{item.question}</span>
+                      </AccordionTrigger>
+                      <AccordionContent className="text-[#B3E5FC] leading-relaxed pb-4">
+                        {item.answer}
+                      </AccordionContent>
+                    </AccordionItem>
+                  </ScrollReveal>
+                ))}
+              </Accordion>
+            </ScrollReveal>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 14: Final CTA */}
+      <section
+        id="download"
+        className="py-24 bg-gradient-to-br from-[#0F2744] to-[#0A1929] relative overflow-hidden"
+      >
+        <div className="container mx-auto px-6 relative z-10">
+          <ScrollReveal>
+            <div className="text-center max-w-3xl mx-auto">
+              <h2 className="text-5xl md:text-6xl font-display font-extrabold mb-6 tracking-tight">
+                Know your number.
+              </h2>
+              <p className="text-xl text-[#B3E5FC] mb-12">
+                25 tools. No bank login. 60 seconds.
+              </p>
+
+              <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+                <motion.button
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  onClick={() => window.open('#', '_blank')}
+                  className="px-8 py-4 bg-[#1E88E5] hover:bg-[#1976D2] rounded-lg font-semibold transition-colors"
+                >
+                  Download on iOS
+                </motion.button>
+                <motion.button
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  onClick={() => window.open('#', '_blank')}
+                  className="px-8 py-4 border border-[#1E88E5] hover:border-[#1976D2] rounded-lg font-semibold transition-colors"
+                >
+                  Download on Android
+                </motion.button>
+              </div>
+
+              <p className="text-sm text-[#546E8A]">
+                No bank login · Financial data stays on your phone · Free forever
+              </p>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* SECTION 15: Footer */}
+      <footer className="py-20 bg-[#0A1929] border-t border-white/10">
+        <div className="container mx-auto px-6">
+          <div className="grid md:grid-cols-2 gap-12 mb-12">
+            {/* Left: Logo & Newsletter */}
+            <div className="space-y-8">
+              <div className="flex items-center gap-3">
+                <img src="/logo_mono.png" alt="LifeMath" className="w-8 h-8" />
+                <span className="text-lg font-bold font-display">The Life<strong>Math</strong> App</span>
+              </div>
+
+              {/* Newsletter Signup */}
+              <div className="w-full max-w-md">
+                <ScrollReveal>
+                  <div>
+                    <p className="text-xs uppercase tracking-wider text-[#546E8A] font-mono mb-2">Stay Updated</p>
+                    <p className="text-sm text-[#B3E5FC] mb-4">Get notified about new features, tips, and updates.</p>
+                    <NewsletterSignup />
+                  </div>
+                </ScrollReveal>
+              </div>
+
+              {/* Social Media - Facebook */}
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5 }}
+                viewport={{ once: true }}
+                className="flex items-center gap-3 px-6 py-4 bg-gradient-to-r from-[#1E88E5]/10 to-[#1E88E5]/5 rounded-lg border border-[#1E88E5]/20 hover:border-[#1E88E5]/40 transition-all group"
+              >
+                <Facebook className="w-5 h-5 text-[#1E88E5] group-hover:scale-110 transition-transform" />
+                <div className="flex flex-col">
+                  <span className="text-xs uppercase tracking-wider text-[#546E8A] font-mono">Follow Us</span>
+                  <a
+                    href="https://www.facebook.com/TheLifeMathApp"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm font-medium text-[#B3E5FC] hover:text-[#1E88E5] transition-colors"
+                  >
+                    @TheLifeMathApp
+                  </a>
+                </div>
+              </motion.div>
+
+              {/* Copyright */}
+              <p className="text-sm text-[#546E8A]">
+                © 2026 The Life<strong>Math</strong> App. Built with care in Canada 🇨🇦
+              </p>
+
+              {/* Links */}
+              <div className="flex gap-6 text-sm text-[#546E8A]">
+                <a href="/privacy" className="hover:text-[#1E88E5] transition-colors">
+                  Privacy Policy
+                </a>
+                <span>|</span>
+                <a href="/terms" className="hover:text-[#1E88E5] transition-colors">
+                  Terms of Service
+                </a>
+                <span>|</span>
+                <a href="mailto:support@lifemath.app" className="hover:text-[#1E88E5] transition-colors">
+                  Contact
+                </a>
+              </div>
+
+              {/* Disclaimer */}
+              <p className="text-xs text-[#546E8A] italic">
+                LifeMath is not a financial advisor. The calculations and projections provided are for informational purposes only. Consult a qualified financial professional before making financial decisions.
+              </p>
+            </div>
+
+            {/* Right: App Store Badges */}
+            <div className="flex flex-col gap-4">
+              <p className="text-xs uppercase tracking-wider text-[#546E8A] font-mono">Download</p>
+              <a
+                href="#"
+                className="px-6 py-3 bg-[#132F4C] rounded-lg border border-white/10 text-sm text-[#B3E5FC] hover:border-[#1E88E5]/30 transition-colors text-center"
+              >
+                App Store Badge
+              </a>
+              <a
+                href="#"
+                className="px-6 py-3 bg-[#132F4C] rounded-lg border border-white/10 text-sm text-[#B3E5FC] hover:border-[#1E88E5]/30 transition-colors text-center"
+              >
+                Google Play Badge
+              </a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
